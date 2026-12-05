@@ -152,11 +152,17 @@ python3 ~/.openclaw/skills/个股深度研究视频/scripts/make_video.py
 主题：「🛰️ 个股深度研究 · 股票名 · 视频+PPT」  
 附件：PPT源文件(.pptx) + 视频(.mp4) 两件套
 
+在运行发信示例的本机安全设置 `QQMAIL_PASS` 环境变量。不要把授权码写入文件、命令示例或提交到 GitHub。
+
 ```javascript
+const qqMailPass = process.env.QQMAIL_PASS;
+if (!qqMailPass) {
+  throw new Error('未设置 QQMAIL_PASS，已停止发信。');
+}
 const nodemailer = require('/home/ddx/.openclaw/workspace/node_modules/nodemailer');
 const t = nodemailer.createTransport({
   host:'smtp.qq.com', port:465, secure:true,
-  auth:{user:'1628354330@qq.com', pass:'hqfvuyenniwjdcgi'}
+  auth:{user:'1628354330@qq.com', pass:qqMailPass}
 });
 t.sendMail({
   from:'1628354330@qq.com', to:'1628354330@qq.com',
